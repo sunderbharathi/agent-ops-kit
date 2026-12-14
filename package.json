@@ -1,0 +1,11 @@
+{
+  "name": "agent-ops-kit",
+  "version": "0.1.0",
+  "description": "Memory lint, claim verifier and guardrail hook for people who run work through AI coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "agentops": "bin/agentops.mjs" },
+  "files": ["bin", "src", "examples"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

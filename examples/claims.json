@@ -1,0 +1,5 @@
+[
+  { "claim": "The README exists", "type": "file-exists", "file": "../README.md" },
+  { "claim": "The licence is MIT", "type": "file-contains", "file": "../LICENSE", "text": "MIT License" },
+  { "claim": "The release notes were written", "type": "file-exists", "file": "../RELEASE-NOTES.md" }
+]

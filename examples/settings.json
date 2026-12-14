@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node path/to/agent-ops-kit/bin/agentops.mjs guard" }] }
+    ]
+  }
+}
