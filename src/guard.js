@@ -1,13 +1,13 @@
 // Decides what a tool call may do. A safety net against mistakes, NOT a sandbox.
 export const DEFAULT_POLICY = {
   deny: [
-    { pattern: '\\brm\\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\\s+(/|~|\\*|\\$HOME)(\\s|$)', reason: 'Recursive delete of a root, home or wildcard path' },
-    { pattern: '\\bgit\\s+push\\b.*(--force\\b|\\s-f\\b)', reason: 'Force push' },
-    { pattern: '(^|[/\\\\\\s"\'])\\.env(\\.(?!example|sample)\\w+)?([\\s"\']|$)', reason: 'Secret file (.env)' },
+    { pattern: '\\brm\\b(?=[^;&|\\n]*\\s(-[a-zA-Z]*[rR]|--recursive))[^;&|\\n]*\\s["\']?(/\\*?|~(/\\*?)?|(\\./)?\\*|\\$\\{?HOME\\}?(/\\*?)?)["\']?(?=\\s|[;&|)]|$)', reason: 'Recursive delete of a root, home or wildcard path' },
+    { pattern: '\\bgit\\b[^;&|\\n]*\\spush\\b[^;&|\\n]*\\s(--force\\b|--force-with-lease\\b|-[a-zA-Z]*f\\b|\\+\\S+)', reason: 'Force push' },
+    { pattern: '(^|[/\\\\\\s"\'=<(])\\.env(\\.(?!example|sample)\\w+)?([\\s"\';|&<>)]|$)', reason: 'Secret file (.env)' },
     { pattern: '\\bid_(rsa|ed25519)\\b(?!\\.pub)', reason: 'Private SSH key' },
   ],
   ask: [
-    { pattern: '\\bgit\\s+(push|reset\\s+--hard|clean\\s+-[a-z]*f)', reason: 'Publishes or discards work' },
+    { pattern: '\\bgit\\b[^;&|\\n]*\\s(push|reset\\s+--hard|clean\\s+-[a-z]*f)', reason: 'Publishes or discards work' },
     { pattern: '\\b(npm|pnpm|yarn)\\s+publish\\b', reason: 'Publishes a package' },
     { pattern: '\\b(deploy|DROP\\s+TABLE)\\b', reason: 'Deploy or destructive database step' },
   ],

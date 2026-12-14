@@ -46,6 +46,13 @@ test('guard denies, asks and allows', () => {
   for (const c of ['rm -rf node_modules', 'cat .env.example', 'cat id_rsa.pub', 'npm test']) assert.equal(call(c), 'allow', c);
 });
 
+test('guard catches reviewer-found bypasses', () => {
+  for (const c of ['cat .env|grep KEY', 'cat .env;ls', 'cat <.env', 'rm -rf ./*', 'rm -rf /*', 'rm -rf *;ls', 'rm -rf "$HOME"', 'rm -r -f /', 'rm --recursive ~/', 'git -C r push --force', 'git push origin +main'])
+    assert.equal(call(c), 'deny', c);
+  assert.equal(call('git -C r push'), 'ask');
+  for (const c of ['rm -rf /tmp/build', 'rm -rf ./dist', 'rm -f *.log', 'rm -r ~/project/tmp', 'echo $HOME && rm -r build']) assert.equal(call(c), 'allow', c);
+});
+
 test('guard ignores file contents and enforces the budget', () => {
   assert.equal(decide({ tool_input: { file_path: 'a.md', content: 'never run rm -rf /' } }).decision, 'allow');
   assert.equal(decide({ tool_input: {} }, { ...DEFAULT_POLICY, maxToolCalls: 3 }, 3).decision, 'deny');
